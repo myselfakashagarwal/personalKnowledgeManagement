@@ -1,1 +1,23 @@
+<<<<<<< HEAD
 .DS_Store
+=======
+# Quartz
+quartz/
+.quartz-cache/
+
+# Node
+node_modules/
+npm-debug.log*
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Obsidian
+.obsidian
+
+#under work
+Jenkins
+Kubernetes
+Prometheus
+>>>>>>> 1142ea1 (Restructure)

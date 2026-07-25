@@ -1,0 +1,4 @@
+[[CloudPricingModel]]
+[[CloudServiceModel]]
+[[CloudDeploymentModel]]
+[[CloudSecurityModel]]
