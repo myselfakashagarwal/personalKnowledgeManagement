@@ -1,0 +1,10 @@
+{
+  "id": "zed-agent",
+  "name": "Zed Agent",
+  "version": "0.1.0",
+  "minAppVersion": "1.5.0",
+  "description": "A Zed-style agent side panel that talks to OpenCode over the Agent Client Protocol (ACP).",
+  "author": "Akash Agarwal",
+  "authorUrl": "",
+  "isDesktopOnly": true
+}

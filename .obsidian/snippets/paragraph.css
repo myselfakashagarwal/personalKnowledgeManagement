@@ -1,0 +1,185 @@
+<<<<<<< Updated upstream
+/* ============================================================
+   Reading view <-> Editing view (Live Preview): full parity
+   ------------------------------------------------------------
+   Model: 16px text, 20px per source line.
+   Live Preview has no block margins. Its only vertical extras:
+     - 16px padding above every heading line
+     - one 20px line for each code fence
+     - 16px padding around a rendered table widget
+   Reading view is forced to the exact same model below.
+   ============================================================ */
+
+/* Same base metrics in both views */
+.markdown-preview-view,
+.markdown-source-view.mod-cm6 {
+    font-size: var(--font-preferred-size);
+    --line-height-normal: 20px;
+}
+
+/* One blank source line = 20px; no automatic heading margins */
+.markdown-preview-view {
+    --p-spacing: 20px;
+    --heading-spacing: 0;
+}
+
+/* Same font size for every body element in Reading view */
+.markdown-preview-view :is(p, li, td, th, blockquote, .callout-content) {
+    font-size: var(--font-preferred-size);
+}
+
+/* Headings: identical computed sizes in both views */
+.markdown-preview-view h1,
+.markdown-source-view.mod-cm6 .HyperMD-header-1 { font-size: var(--h1-size); }
+.markdown-preview-view h2,
+.markdown-source-view.mod-cm6 .HyperMD-header-2 { font-size: var(--h2-size); }
+.markdown-preview-view h3,
+.markdown-source-view.mod-cm6 .HyperMD-header-3 { font-size: var(--h3-size); }
+.markdown-preview-view h4,
+.markdown-source-view.mod-cm6 .HyperMD-header-4 { font-size: var(--h4-size); }
+.markdown-preview-view h5,
+.markdown-source-view.mod-cm6 .HyperMD-header-5 { font-size: var(--h5-size); }
+.markdown-preview-view h6,
+.markdown-source-view.mod-cm6 .HyperMD-header-6 { font-size: var(--h6-size); }
+
+/* Code: identical size in both views (inline, block, and tables).
+   The !important is required: Obsidian's `.HyperMD-header .cm-header-N`
+   rule forces `font-size: inherit !important` on heading code spans in
+   Live Preview, which makes heading inline code full heading size there
+   while Reading view keeps it at code size. */
+.markdown-preview-view code,
+.markdown-source-view.mod-cm6 :is(.cm-inline-code, .HyperMD-codeblock) {
+    font-size: var(--code-size) !important;
+}
+
+/* Inline code must not grow the line box. The editor and Reading
+   view otherwise expand lines containing inline code by different
+   amounts (20.75px vs 21.48px), which accumulates into drift. */
+.markdown-preview-view code,
+.markdown-source-view.mod-cm6 .cm-inline-code {
+    line-height: 0;
+}
+
+/* Code blocks still need normal 20px lines */
+.markdown-preview-view pre code {
+    line-height: var(--line-height-normal);
+}
+
+/* Tables: normal text size in both views (not code size) */
+.markdown-preview-view table,
+.markdown-preview-view th,
+.markdown-preview-view td {
+    font-size: var(--table-text-size);
+}
+
+/* Headings: 16px above, nothing below. The editor's heading
+   line has exactly `padding-top: var(--p-spacing)` and no
+   bottom spacing, so this cancels every Reading-view margin. */
+.markdown-preview-view :is(h1,h2,h3,h4,h5,h6) {
+    margin-block: 0 !important;
+    padding-top: 1rem;
+    padding-bottom: 0;
+}
+
+/* Kill every block margin in Reading view. The editor has no
+   block margins either; spacing comes only from source lines. */
+.markdown-preview-view .markdown-preview-section > :is(h1,h2,h3,h4,h5,h6,p,ul,ol,pre,table,blockquote,hr),
+.markdown-preview-view .markdown-preview-section > div > :is(h1,h2,h3,h4,h5,h6,p,ul,ol,pre,table,blockquote,hr) {
+    margin-block: 0 !important;
+}
+
+/* One blank source line between paragraphs = exactly 20px */
+.markdown-preview-view .markdown-preview-section > p + p,
+.markdown-preview-view .markdown-preview-section > div.el-p + div.el-p > p {
+    margin-top: var(--line-height-normal) !important;
+}
+
+/* Live Preview table widget: 16px padding above/below the table
+   and zero table margins. Match that exactly. */
+.markdown-preview-view .markdown-preview-section > div.el-table {
+    padding-block: var(--size-4-4);
+}
+
+.markdown-preview-view .markdown-preview-section > div.el-table > table,
+.markdown-preview-view .markdown-preview-section > table {
+    margin-block: 0 !important;
+}
+
+/* Text -> table is almost always separated by a blank source line
+   (the table widget padding above adds the other 16px). */
+.markdown-preview-view .markdown-preview-section > div.el-p + div.el-table > table {
+    margin-top: var(--line-height-normal) !important;
+}
+
+/* Live Preview's opening/closing code-fence lines are one 20px
+   line each. Reading view has no fences, so use padding instead.
+   The pre keeps the 16px strut; code inside is 14px with a
+   zero line-height so every line stays exactly 20px tall. */
+.markdown-preview-view pre {
+    font-size: var(--font-preferred-size);
+    line-height: var(--line-height-normal);
+    padding-block: var(--line-height-normal) !important;
+    min-height: 0 !important;
+}
+
+.markdown-preview-view pre code {
+    font-size: var(--code-size);
+    line-height: 0;
+}
+
+/* Horizontal rules occupy a full 20px source line in Live Preview */
+.markdown-preview-view :is(.markdown-preview-section > hr, .markdown-preview-section > div > hr) {
+    height: var(--line-height-normal);
+    margin: 0 !important;
+    border: 0;
+    background: linear-gradient(var(--hr-color), var(--hr-color)) center / 100% var(--hr-thickness) no-repeat;
+}
+
+/* Lists: same line height and list spacing as the editor */
+.markdown-preview-view li {
+    line-height: var(--line-height-normal);
+}
+
+/* Inline title: identical metrics in both views */
+.markdown-preview-view .inline-title,
+.markdown-source-view.mod-cm6 .inline-title {
+    font-size: var(--inline-title-size);
+    line-height: var(--inline-title-line-height);
+    font-family: var(--inline-title-font);
+    letter-spacing: -.015em;
+    margin-block-start: 0;
+    margin-block-end: var(--inline-title-margin-bottom);
+}
+
+/* Callouts sit flush in the editor; match that in Reading view */
+.markdown-preview-view .callout {
+    margin: 0 !important;
+}
+
+.markdown-preview-view .callout-content .callout {
+    margin: 1em 0 !important;
+}
+
+.markdown-preview-view .callout-content > :first-child {
+    margin-top: 0 !important;
+}
+
+.markdown-preview-view .callout-content > :last-child {
+    margin-bottom: 0 !important;
+=======
+/* Adjust line spacing */
+.markdown-preview-view p {
+    line-height: 20px; /* Default is ~1.5, increase for more spacing */
+    white-space: wrap;
+}
+
+/* Adjust paragraph spacing */
+.markdown-preview-view p {
+}
+
+/* Optional: spacing in editor (Live Preview / Source mode) */
+.cm-s-obsidian .cm-line {
+    line-height: 1.4 !important;
+    color: floralwhite;
+>>>>>>> Stashed changes
+}

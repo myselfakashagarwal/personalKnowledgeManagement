@@ -1,0 +1,1156 @@
+/* Zed Agent — Zed-style ACP panel for OpenCode.
+   Palette matches the Vercel Carbon "grey" snippet (hackctl).
+   bg #121212 · surface #151515 · s2 #1b1b1b
+   panel #0a0a0a · side #0d0d0d
+   line #313131 · ls #464646
+   text #ededed · bright #fff · label #a0a0a0 · muted #808080
+   accent #5ee08a · accent-dim #1f3125 */
+
+.za-root {
+	--za-bg: #0a0a0a;
+	--za-panel: #0d0d0d;
+	--za-element: #151515;
+	--za-hover: #1b1b1b;
+	--za-selected: #1f3125;
+	--za-line: #313131;
+	--za-line-strong: #464646;
+	--za-text: #ededed;
+	--za-bright: #ffffff;
+	--za-muted: #a0a0a0;
+	--za-faint: #808080;
+	--za-accent: #5ee08a;
+	--za-accent-hover: #7be69f;
+	--za-green: #5ee08a;
+	--za-red: #ff5555;
+	--za-yellow: #f2c94c;
+	--za-cyan: #5b9dff;
+	--za-mono: "IBM Plex Mono", "SF Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+	display: flex;
+	flex-direction: column;
+	height: 100%;
+	min-height: 0;
+	padding: 0;
+	background: var(--za-bg);
+	color: var(--za-text);
+	font-family: var(--za-mono);
+	font-size: 14px;
+	line-height: 1.55;
+	overflow: hidden;
+}
+
+.za-root * {
+	box-sizing: border-box;
+}
+
+/* ---------- header ---------- */
+
+.za-header {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	height: 38px;
+	flex: 0 0 38px;
+	padding: 0 10px;
+	background: var(--za-panel);
+	border-bottom: 1px solid var(--za-line);
+}
+
+.za-brand {
+	display: flex;
+	align-items: center;
+	gap: 7px;
+	min-width: 0;
+	flex: 1;
+	overflow: hidden;
+}
+
+.za-dot {
+	width: 6px;
+	height: 6px;
+	flex: 0 0 6px;
+	border-radius: 50%;
+	background: var(--za-faint);
+}
+
+.za-dot-starting {
+	background: var(--za-yellow);
+	animation: za-pulse 1.2s ease-in-out infinite;
+}
+
+.za-dot-ready {
+	background: var(--za-green);
+}
+
+.za-dot-working {
+	background: var(--za-accent);
+	animation: za-pulse 1.2s ease-in-out infinite;
+}
+
+.za-dot-error,
+.za-dot-offline {
+	background: var(--za-red);
+}
+
+@keyframes za-pulse {
+	0%,
+	100% {
+		opacity: 0.35;
+	}
+	50% {
+		opacity: 1;
+	}
+}
+
+.za-title {
+	font-size: 12px;
+	font-weight: 500;
+	letter-spacing: 0.14em;
+	text-transform: uppercase;
+	color: var(--za-bright);
+	white-space: nowrap;
+}
+
+.za-status {
+	font-size: 13px;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	color: var(--za-faint);
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+.za-header-actions {
+	display: flex;
+	align-items: center;
+	gap: 2px;
+	flex: 0 0 auto;
+}
+
+.za-model {
+	flex: 0 0 auto;
+	max-width: 150px;
+	padding: 2px 4px;
+	background: transparent;
+	border: 1px solid transparent;
+	border-radius: 2px;
+	color: var(--za-muted);
+	font-family: var(--za-mono);
+	font-size: 12px;
+	line-height: 1.4;
+	cursor: pointer;
+	color-scheme: dark;
+}
+
+.za-model:hover {
+	border-color: var(--za-line-strong);
+	color: var(--za-bright);
+}
+
+.za-model:focus {
+	outline: none;
+	border-color: var(--za-accent);
+}
+
+.za-root button.za-icon-btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 26px;
+	height: 26px;
+	padding: 0;
+	background: transparent;
+	border: 1px solid transparent;
+	border-radius: 2px;
+	box-shadow: none;
+	color: var(--za-faint);
+	cursor: pointer;
+}
+
+.za-root button.za-icon-btn:hover {
+	background: var(--za-hover);
+	border-color: var(--za-line-strong);
+	color: var(--za-bright);
+}
+
+.za-icon-btn .svg-icon {
+	width: 14px;
+	height: 14px;
+}
+
+/* ---------- transcript ---------- */
+
+.za-transcript {
+	flex: 1 1 auto;
+	min-height: 0;
+	overflow-x: hidden;
+	overflow-y: auto;
+	padding: 12px 12px 8px;
+	scrollbar-width: thin;
+	scrollbar-color: var(--za-line-strong) transparent;
+}
+
+.za-transcript::-webkit-scrollbar {
+	width: 8px;
+}
+
+.za-transcript::-webkit-scrollbar-thumb {
+	background: var(--za-line-strong);
+	border-radius: 4px;
+}
+
+.za-empty {
+	margin: 4px 2px 18px;
+	padding: 12px;
+	border: 1px dashed var(--za-line-strong);
+	border-radius: 3px;
+	color: var(--za-faint);
+	font-size: 13px;
+	line-height: 1.7;
+}
+
+.za-empty strong {
+	display: block;
+	margin-bottom: 4px;
+	color: var(--za-muted);
+	font-size: 12px;
+	font-weight: 500;
+	letter-spacing: 0.12em;
+	text-transform: uppercase;
+}
+
+.za-msg {
+	margin: 0 0 14px;
+}
+
+.za-role {
+	margin-bottom: 4px;
+	color: var(--za-faint);
+	font-size: 13px;
+	font-weight: 500;
+	letter-spacing: 0.14em;
+	text-transform: uppercase;
+}
+
+.za-user {
+	padding: 8px 10px;
+	background: var(--za-element);
+	border: 1px solid var(--za-line);
+	border-radius: 3px;
+}
+
+.za-user .za-role {
+	color: var(--za-muted);
+}
+
+.za-user-text {
+	color: var(--za-bright);
+	font-size: 14px;
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.za-agent .za-role {
+	color: var(--za-green);
+}
+
+.za-markdown {
+	color: var(--za-text);
+	font-size: 14px;
+	word-break: break-word;
+}
+
+.za-markdown > :first-child {
+	margin-top: 0;
+}
+
+.za-markdown > :last-child {
+	margin-bottom: 0;
+}
+
+.za-markdown p,
+.za-markdown ul,
+.za-markdown ol,
+.za-markdown pre,
+.za-markdown blockquote,
+.za-markdown table {
+	margin: 0.45em 0;
+}
+
+.za-markdown ul,
+.za-markdown ol {
+	padding-left: 18px;
+}
+
+.za-markdown li {
+	margin: 0.15em 0;
+}
+
+.za-markdown h1,
+.za-markdown h2,
+.za-markdown h3,
+.za-markdown h4,
+.za-markdown h5,
+.za-markdown h6 {
+	margin: 0.8em 0 0.35em;
+	color: var(--za-bright);
+	font-family: var(--za-mono);
+	font-weight: 500;
+	line-height: 1.35;
+}
+
+.za-markdown h1 {
+	font-size: 14px;
+}
+
+.za-markdown h2 {
+	font-size: 14px;
+}
+
+.za-markdown h3 {
+	font-size: 13px;
+}
+
+.za-markdown h4,
+.za-markdown h5,
+.za-markdown h6 {
+	font-size: 14px;
+}
+
+.za-markdown a {
+	color: var(--za-accent);
+	text-decoration: none;
+}
+
+.za-markdown a:hover {
+	color: var(--za-accent-hover);
+	text-decoration: underline;
+}
+
+.za-markdown code {
+	padding: 1px 4px;
+	background: var(--za-element);
+	border: 1px solid var(--za-line);
+	border-radius: 2px;
+	color: var(--za-text);
+	font-family: var(--za-mono);
+	font-size: 13px;
+}
+
+.za-markdown pre {
+	padding: 8px 10px;
+	background: #151515;
+	border: 1px solid var(--za-line);
+	border-radius: 3px;
+	overflow-x: auto;
+}
+
+.za-markdown pre code {
+	padding: 0;
+	background: none;
+	border: 0;
+	color: var(--za-text);
+	font-size: 13px;
+}
+
+.za-markdown blockquote {
+	margin-left: 0;
+	padding: 2px 0 2px 10px;
+	border-left: 2px solid var(--za-line-strong);
+	color: var(--za-muted);
+}
+
+.za-markdown hr {
+	border: 0;
+	border-top: 1px solid var(--za-line);
+}
+
+.za-markdown table {
+	border-collapse: collapse;
+	font-size: 13px;
+}
+
+.za-markdown th,
+.za-markdown td {
+	padding: 3px 8px;
+	border: 1px solid var(--za-line);
+	text-align: left;
+}
+
+.za-markdown th {
+	color: var(--za-muted);
+	font-weight: 500;
+}
+
+.za-markdown img {
+	max-width: 100%;
+}
+
+/* ---------- thinking ---------- */
+
+.za-thought {
+	margin: 0 0 12px;
+	border: 1px solid var(--za-line);
+	border-radius: 3px;
+	background: var(--za-element);
+}
+
+.za-thought > summary {
+	padding: 5px 9px;
+	color: var(--za-faint);
+	font-size: 13px;
+	letter-spacing: 0.12em;
+	text-transform: uppercase;
+	cursor: pointer;
+	user-select: none;
+}
+
+.za-thought > summary:hover {
+	color: var(--za-muted);
+}
+
+.za-thought-body {
+	max-height: 180px;
+	overflow: auto;
+	padding: 0 9px 8px;
+	color: var(--za-faint);
+	font-size: 13px;
+	white-space: pre-wrap;
+}
+
+/* ---------- tool calls ---------- */
+
+.za-tool {
+	margin: 0 0 8px;
+	padding: 6px 8px;
+	border: 1px solid transparent;
+	border-radius: 3px;
+}
+
+.za-tool:hover {
+	background: var(--za-element);
+	border-color: var(--za-line);
+}
+
+.za-tool-head {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	min-width: 0;
+}
+
+.za-tool-icon {
+	display: inline-flex;
+	flex: 0 0 auto;
+	color: var(--za-faint);
+}
+
+.za-tool-icon .svg-icon {
+	width: 13px;
+	height: 13px;
+}
+
+.za-tool-title {
+	flex: 1;
+	min-width: 0;
+	overflow: hidden;
+	color: var(--za-text);
+	font-size: 13px;
+	white-space: nowrap;
+	text-overflow: ellipsis;
+}
+
+.za-tool-status {
+	flex: 0 0 auto;
+	color: var(--za-faint);
+	font-size: 12px;
+	letter-spacing: 0.1em;
+	text-transform: uppercase;
+}
+
+.za-tool[data-status="in_progress"] .za-tool-icon,
+.za-tool[data-status="in_progress"] .za-tool-status {
+	color: var(--za-accent);
+}
+
+.za-tool[data-status="completed"] .za-tool-icon,
+.za-tool[data-status="completed"] .za-tool-status {
+	color: var(--za-green);
+}
+
+.za-tool[data-status="failed"] .za-tool-icon,
+.za-tool[data-status="failed"] .za-tool-status {
+	color: var(--za-red);
+}
+
+.za-tool[data-status="pending"] .za-tool-status {
+	color: var(--za-yellow);
+}
+
+.za-tool-body {
+	margin-top: 6px;
+}
+
+.za-tool-perm:empty {
+	display: none;
+}
+
+.za-tool-body > pre {
+	max-height: 180px;
+	margin: 0 0 4px;
+	padding: 6px 8px;
+	overflow: auto;
+	background: #151515;
+	border: 1px solid var(--za-line);
+	border-radius: 2px;
+	color: var(--za-faint);
+	font-family: var(--za-mono);
+	font-size: 12px;
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.za-diff {
+	margin: 4px 0;
+	border: 1px solid var(--za-line);
+	border-radius: 2px;
+	background: #151515;
+}
+
+.za-diff > summary {
+	padding: 4px 8px;
+	color: var(--za-muted);
+	font-size: 12px;
+	cursor: pointer;
+}
+
+.za-diff-body {
+	max-height: 180px;
+	overflow: auto;
+	padding: 4px 0;
+	border-top: 1px solid var(--za-line);
+	font-family: var(--za-mono);
+	font-size: 12px;
+	text-align: left;
+}
+
+.za-diff-line {
+	padding: 0 8px;
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.za-diff-del {
+	background: rgba(255, 85, 85, 0.07);
+	color: var(--za-red);
+}
+
+.za-diff-add {
+	background: rgba(94, 224, 138, 0.07);
+	color: var(--za-green);
+}
+
+/* ---------- permission ---------- */
+
+.za-perm {
+	margin-top: 7px;
+	padding: 8px;
+	background: rgba(94, 224, 138, 0.06);
+	border: 1px solid rgba(94, 224, 138, 0.4);
+	border-radius: 3px;
+}
+
+.za-perm-title {
+	color: var(--za-accent);
+	font-size: 13px;
+	font-weight: 500;
+	letter-spacing: 0.12em;
+	text-transform: uppercase;
+}
+
+.za-perm-desc {
+	margin-top: 3px;
+	color: var(--za-muted);
+	font-size: 12px;
+	word-break: break-word;
+}
+
+.za-perm-buttons {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 5px;
+	margin-top: 7px;
+}
+
+.za-root button.za-btn {
+	padding: 3px 8px;
+	background: transparent;
+	border: 1px solid var(--za-line-strong);
+	border-radius: 2px;
+	box-shadow: none;
+	color: var(--za-muted);
+	font-family: var(--za-mono);
+	font-size: 13px;
+	line-height: 1.5;
+	letter-spacing: 0.06em;
+	cursor: pointer;
+}
+
+.za-root button.za-btn:hover {
+	background: var(--za-hover);
+	color: var(--za-bright);
+}
+
+.za-root button.za-btn:disabled {
+	opacity: 0.4;
+	cursor: default;
+}
+
+.za-root button.za-btn.za-btn-accent {
+	background: transparent;
+	border-color: var(--za-accent);
+	color: var(--za-accent);
+}
+
+.za-root button.za-btn.za-btn-accent:hover {
+	background: rgba(94, 224, 138, 0.16);
+	color: var(--za-accent-hover);
+}
+
+.za-root button.za-btn.za-btn-danger {
+	background: transparent;
+	border-color: var(--za-red);
+	color: var(--za-red);
+}
+
+.za-root button.za-btn.za-btn-danger:hover {
+	background: rgba(255, 85, 85, 0.14);
+	color: #ff7a7a;
+}
+
+.za-perm-result {
+	margin-top: 6px;
+	color: var(--za-faint);
+	font-size: 13px;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+}
+
+/* ---------- plan ---------- */
+
+.za-plan {
+	margin: 0 0 12px;
+	padding: 7px 9px;
+	background: var(--za-element);
+	border: 1px solid var(--za-line);
+	border-radius: 3px;
+}
+
+.za-plan-title {
+	margin-bottom: 4px;
+	color: var(--za-faint);
+	font-size: 13px;
+	letter-spacing: 0.12em;
+	text-transform: uppercase;
+}
+
+.za-plan-row {
+	display: flex;
+	gap: 6px;
+	padding: 1px 0;
+	color: var(--za-muted);
+	font-size: 12px;
+}
+
+.za-plan-mark {
+	flex: 0 0 10px;
+	color: var(--za-faint);
+	text-align: center;
+}
+
+.za-plan-completed .za-plan-mark {
+	color: var(--za-green);
+}
+
+.za-plan-in_progress .za-plan-mark {
+	color: var(--za-accent);
+}
+
+.za-plan-in_progress .za-plan-text {
+	color: var(--za-bright);
+}
+
+/* ---------- system / errors ---------- */
+
+.za-system {
+	margin: 0 0 12px;
+	padding: 7px 9px;
+	background: var(--za-element);
+	border-left: 2px solid var(--za-line-strong);
+	color: var(--za-muted);
+	font-size: 12px;
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.za-system.za-error {
+	border-left-color: var(--za-red);
+	color: var(--za-red);
+}
+
+/* ---------- composer ---------- */
+
+.za-composer {
+	flex: 0 0 auto;
+	padding: 8px 10px 9px;
+	background: var(--za-panel);
+	border-top: 1px solid var(--za-line);
+}
+
+.za-input {
+	display: block;
+	width: 100%;
+	min-height: 34px;
+	max-height: 140px;
+	padding: 7px 9px;
+	background: var(--za-element);
+	border: 1px solid var(--za-line-strong);
+	border-radius: 3px;
+	color: var(--za-bright);
+	font-family: var(--za-mono);
+	font-size: 14px;
+	line-height: 1.5;
+	resize: none;
+	overflow-y: auto;
+}
+
+.za-input::placeholder {
+	color: var(--za-faint);
+}
+
+.za-input:focus {
+	outline: none;
+	border-color: var(--za-accent);
+}
+
+.za-input:disabled {
+	opacity: 0.55;
+}
+
+.za-composer-actions {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	margin-top: 6px;
+}
+
+.za-hint {
+	flex: 1;
+	min-width: 0;
+	overflow: hidden;
+	color: var(--za-faint);
+	font-size: 12px;
+	letter-spacing: 0.1em;
+	text-transform: uppercase;
+	white-space: nowrap;
+	text-overflow: ellipsis;
+}
+
+.za-root button.za-send {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 26px;
+	height: 26px;
+	flex: 0 0 26px;
+	padding: 0;
+	background: var(--za-accent);
+	border: 1px solid var(--za-accent);
+	border-radius: 2px;
+	box-shadow: none;
+	color: var(--za-bg);
+	cursor: pointer;
+}
+
+.za-root button.za-send:hover:not(:disabled) {
+	background: var(--za-accent-hover);
+	border-color: var(--za-accent-hover);
+}
+
+.za-root button.za-send:disabled {
+	opacity: 0.3;
+	cursor: default;
+}
+
+.za-root button.za-send.za-stop {
+	background: transparent;
+	border-color: var(--za-red);
+	color: var(--za-red);
+}
+
+.za-root button.za-send.za-stop:hover {
+	background: rgba(255, 85, 85, 0.16);
+}
+
+.za-send .svg-icon {
+	width: 14px;
+	height: 14px;
+}
+
+.za-hidden {
+	display: none !important;
+}
+
+/* ---------- view host ---------- */
+
+.za-host {
+	position: relative;
+	padding: 0 !important;
+	overflow: hidden !important;
+}
+
+.za-host > .za-root {
+	height: 100%;
+}
+
+/* ---------- header extras ---------- */
+
+.za-usage {
+	flex: 0 0 auto;
+	color: var(--za-faint);
+	font-size: 13px;
+	letter-spacing: 0.04em;
+	white-space: nowrap;
+}
+
+.za-root {
+	container-type: inline-size;
+}
+
+@container (max-width: 480px) {
+	.za-usage {
+		display: none;
+	}
+}
+
+@container (max-width: 430px) {
+	.za-status {
+		display: none;
+	}
+}
+
+@container (max-width: 380px) {
+	.za-title {
+		display: none;
+	}
+}
+
+@container (max-width: 250px) {
+	.za-mode-select {
+		display: none;
+	}
+}
+
+.za-model.za-mode-select {
+	width: 58px;
+	max-width: 58px;
+}
+
+.za-dot-stopping {
+	background: var(--za-yellow);
+	animation: za-pulse 1.2s ease-in-out infinite;
+}
+
+/* ---------- empty state extras ---------- */
+
+.za-empty-line {
+	margin-bottom: 6px;
+	color: var(--za-muted);
+}
+
+.za-empty-hint {
+	color: var(--za-faint);
+	font-size: 12px;
+	line-height: 1.65;
+}
+
+/* ---------- turn layout ---------- */
+
+.za-turn-body > :last-child {
+	margin-bottom: 0;
+}
+
+/* ---------- attachments / context chips ---------- */
+
+.za-attachments {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 5px;
+	margin-bottom: 7px;
+}
+
+.za-user-context {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 4px;
+	margin-bottom: 6px;
+}
+
+.za-context-chip {
+	display: inline-flex;
+	align-items: center;
+	gap: 4px;
+	max-width: 100%;
+	padding: 1px 4px 1px 6px;
+	background: var(--za-element);
+	border: 1px solid var(--za-line-strong);
+	border-radius: 2px;
+	color: var(--za-muted);
+	font-size: 13px;
+	line-height: 1.5;
+}
+
+.za-context-name {
+	overflow: hidden;
+	white-space: nowrap;
+	text-overflow: ellipsis;
+}
+
+.za-user .za-context-chip {
+	padding: 1px 6px;
+	color: var(--za-faint);
+}
+
+.za-root button.za-context-remove {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 14px;
+	height: 14px;
+	flex: 0 0 14px;
+	padding: 0;
+	background: transparent;
+	border: 0;
+	border-radius: 2px;
+	box-shadow: none;
+	color: var(--za-faint);
+	cursor: pointer;
+}
+
+.za-root button.za-context-remove:hover {
+	background: var(--za-hover);
+	color: var(--za-bright);
+}
+
+.za-context-remove .svg-icon {
+	width: 10px;
+	height: 10px;
+}
+
+/* ---------- popup ---------- */
+
+.za-input-wrap {
+	position: relative;
+}
+
+.za-cmd-popup {
+	position: absolute;
+	bottom: calc(100% + 4px);
+	left: 0;
+	right: 0;
+	z-index: 30;
+	max-height: 220px;
+	overflow-y: auto;
+	padding: 3px;
+	background: var(--za-panel);
+	border: 1px solid var(--za-line-strong);
+	border-radius: 3px;
+	box-shadow: 0 6px 20px rgba(0, 0, 0, 0.34);
+	scrollbar-width: thin;
+	scrollbar-color: var(--za-line-strong) transparent;
+}
+
+.za-cmd-item {
+	display: flex;
+	align-items: baseline;
+	gap: 8px;
+	padding: 4px 7px;
+	border-radius: 2px;
+	cursor: pointer;
+	user-select: none;
+}
+
+.za-cmd-item-active {
+	background: var(--za-selected);
+}
+
+.za-cmd-name {
+	flex: 0 0 auto;
+	color: var(--za-bright);
+	font-size: 13px;
+}
+
+.za-cmd-desc {
+	flex: 1;
+	min-width: 0;
+	overflow: hidden;
+	color: var(--za-faint);
+	font-size: 13px;
+	white-space: nowrap;
+	text-overflow: ellipsis;
+	text-align: right;
+}
+
+/* ---------- system / path extras ---------- */
+
+.za-system-actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 5px;
+	margin-top: 7px;
+}
+
+.za-tool-path {
+	margin: 2px 0;
+	overflow: hidden;
+	color: var(--za-faint);
+	font-size: 12px;
+	white-space: nowrap;
+	text-overflow: ellipsis;
+}
+
+.za-clickable-path {
+	cursor: pointer;
+}
+
+.za-clickable-path:hover {
+	color: var(--za-accent);
+	text-decoration: underline;
+}
+
+.za-diff > summary.za-clickable-path:hover {
+	color: var(--za-accent);
+}
+
+/* ========== Zed thread skin (One Dark) ========== */
+.za-root {
+	--za-bg: #282c33;
+	--za-panel: #2f343e;
+	--za-element: #2e343e;
+	--za-hover: #363c46;
+	--za-selected: #454a56;
+	--za-line: #363c46;
+	--za-line-strong: #464b57;
+	--za-text: #dce0e5;
+	--za-bright: #eef0f3;
+	--za-muted: #a9afbc;
+	--za-faint: #878a98;
+	--za-accent: #74ade8;
+	--za-accent-hover: #93c1ee;
+	--za-green: #a1c181;
+	--za-red: #d07277;
+	--za-yellow: #dec184;
+	--za-mono: var(--font-monospace, "Zed Mono", "IBM Plex Mono", Menlo, monospace);
+}
+.za-root .za-title, .za-root .za-status, .za-root .za-hint, .za-root .za-thought > summary,
+.za-root .za-plan-title, .za-root .za-perm-title, .za-root .za-perm-result, .za-root .za-empty strong {
+	text-transform: none;
+	letter-spacing: 0;
+	font-size: 13px;
+}
+.za-root .za-header { background: var(--za-panel); height: 34px; flex-basis: 34px; }
+.za-root .za-title { display: block; overflow: hidden; text-overflow: ellipsis; font-size: 14px; }
+.za-dot-ready { display: none; }
+.za-dot-ready + .za-title + .za-status { display: none; }
+
+.za-root .za-empty { border: 0; text-align: center; margin-top: 20%; }
+.za-root .za-user {
+	background: var(--za-bg);
+	border: 1px solid var(--za-line-strong);
+	border-radius: 6px;
+	padding: 8px 10px;
+}
+.za-root .za-agent { padding: 0 2px; }
+.za-markdown, .za-user-text { user-select: text; line-height: 1.65; }
+.za-markdown pre { background: var(--za-code); border-radius: 6px; }
+
+/* thinking: quiet row with a guide line */
+.za-root .za-thought { background: none; border: 0; }
+.za-thought > summary { display: flex; align-items: center; gap: 6px; list-style: none; }
+.za-thought-chevron { margin-left: auto; }
+.za-thought .svg-icon { width: 13px; height: 13px; }
+.za-root .za-thought-body { margin-left: 6px; border-left: 1px solid var(--za-line-strong); padding: 2px 10px; }
+
+/* tool calls: plain rows */
+.za-root .za-tool { padding: 2px; margin-bottom: 6px; border: 0; background: none; }
+.za-tool-head { cursor: pointer; }
+.za-tool-chevron, .za-tool-status { display: inline-flex; }
+.za-tool .za-tool-head .svg-icon { width: 13px; height: 13px; }
+.za-tool-chevron { color: var(--za-faint); }
+.za-tool.za-open .za-tool-chevron { transform: rotate(90deg); }
+.za-tool:not(.za-open) > .za-tool-body { display: none; }
+.za-tool[data-status="in_progress"] .za-tool-status .svg-icon { animation: za-spin 1s linear infinite; }
+@keyframes za-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .za-root * { animation: none !important; } }
+
+/* commands and edits: bordered terminal / diff cards */
+.za-root .za-tool[data-kind="execute"], .za-root .za-tool[data-kind="edit"] {
+	padding: 0;
+	margin-bottom: 10px;
+	border: 1px solid var(--za-line-strong);
+	border-radius: 6px;
+	overflow: hidden;
+}
+.za-tool[data-kind="execute"] > .za-tool-head, .za-tool[data-kind="edit"] > .za-tool-head {
+	padding: 6px 8px;
+	background: var(--za-panel);
+}
+.za-tool[data-kind="execute"] > .za-tool-body, .za-tool[data-kind="edit"] > .za-tool-body { margin: 0; }
+.za-root .za-tool[data-kind="execute"] .za-tool-body > pre {
+	margin: 0;
+	border: 0;
+	border-top: 1px solid var(--za-line-strong);
+	border-radius: 0;
+	background: var(--za-code);
+	color: var(--za-text);
+	user-select: text;
+}
+.za-root .za-tool[data-kind="edit"] .za-diff { margin: 0; border-width: 1px 0 0; border-radius: 0; }
+.za-root .za-diff, .za-root .za-tool-body > pre { background: var(--za-code); }
+.za-root .za-tool-perm .za-perm { margin: 0; border-width: 1px 0 0; border-radius: 0; }
+.za-root .za-perm { background: var(--za-panel); border-color: var(--za-line-strong); }
+
+/* message editor */
+.za-root .za-composer { background: var(--za-bg); padding: 8px; }
+.za-root .za-input { background: transparent; border: 0; padding: 2px; box-shadow: none; min-height: 60px; }
+.za-root .za-composer-actions { gap: 4px; }
+.za-root .za-hint { visibility: hidden; }
+.za-root select.za-model, .za-root select.za-model.za-mode-select {
+	width: auto;
+	min-width: 0;
+	max-width: 140px;
+	flex: 0 1 auto;
+	height: 24px;
+	box-shadow: none;
+	background-color: transparent;
+	text-overflow: ellipsis;
+}
+.za-root select.za-model.za-mode-select { max-width: 90px; }
+.za-root button.za-send { background: transparent; border-color: transparent; color: var(--za-accent); }
+.za-root button.za-send:hover:not(:disabled) { background: var(--za-hover); border-color: transparent; }
+.za-root button.za-send.za-stop { color: var(--za-red); }
+.za-tool-head:focus-visible { outline: 1px solid var(--za-accent); }
+
+/* ---------- Zed black palette ---------- */
+.za-root {
+	--za-bg: #000000;
+	--za-panel: #0a0a0a;
+	--za-code: #0d0d0d;
+	--za-element: #111111;
+	--za-hover: #1a1a1a;
+	--za-selected: #252525;
+	--za-line: #1f1f1f;
+	--za-line-strong: #2a2a2a;
+}
+.za-root select.za-model option { background: #0a0a0a; }

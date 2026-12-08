@@ -1,0 +1,241 @@
+/* ============================================================
+   Vercel Carbon — "grey" variant, recolored from
+   https://style.hackctl.com/ (data-theme="grey")
+   Color variables only — no layout, type, or spacing overrides.
+   Enable snippet + use Obsidian dark mode.
+
+   Hackctl grey tokens:
+     bg #121212 · surface #151515 · s2 #1b1b1b
+     line #313131 · ls #464646
+     text #ededed · bright #fff
+     label #a0a0a0 · muted #808080
+     side #0D0D0D · panel #0A0A0A
+     accent #5ee08a · accent-dim #1f3125
+
+   Accent presets (same reference palette, dark values):
+     Green  #5ee08a  <- default      Blue   #5b9dff
+     Red    #ff5555                  Yellow #f2c94c
+     Orange #ff9640                  Purple #b48cff
+     Pink   #ff7ac6                  Neutral #ffffff
+   To switch, replace the accent block values below.
+   ============================================================ */
+
+.theme-dark {
+	/* Neutral scale — hackctl grey surfaces */
+	--color-base-00: #0a0a0a; /* panel */
+	--color-base-05: #0d0d0d; /* side */
+	--color-base-10: #121212; /* bg */
+	--color-base-20: #151515; /* surface */
+	--color-base-25: #1b1b1b; /* s2 */
+	--color-base-30: #313131; /* line */
+	--color-base-35: #464646; /* ls */
+	--color-base-40: #5c5c5c;
+	--color-base-50: #808080; /* muted */
+	--color-base-60: #a0a0a0; /* label */
+	--color-base-70: #c4c4c4;
+	--color-base-100: #ededed; /* text */
+
+	/* Surfaces */
+	--background-primary: #121212;
+	--background-primary-alt: #151515;
+	--background-secondary: #0d0d0d;
+	--background-secondary-alt: #0a0a0a;
+	--background-modifier-border: #313131;
+	--background-modifier-border-hover: #464646;
+	--background-modifier-border-focus: #ededed;
+	--background-modifier-hover: #1b1b1b;
+	--background-modifier-active-hover: #1b1b1b;
+	--background-modifier-form-field: #121212;
+	--background-modifier-form-field-highlighted: #151515;
+	--background-modifier-box-shadow: rgba(0, 0, 0, 0.6);
+	--background-modifier-cover: rgba(0, 0, 0, 0.7);
+	--background-modifier-success: #1f3125;
+	--background-modifier-success-hover: #0f7a3a;
+	--background-modifier-success-rgb: 94, 224, 138;
+	--background-modifier-error: #361e1e;
+	--background-modifier-error-hover: #c92a2a;
+	--background-modifier-error-rgb: 255, 85, 85;
+	--divider-color: #313131;
+
+	/* Text */
+	--text-normal: #ededed;
+	--text-muted: #a0a0a0;
+	--text-faint: #808080;
+	--text-on-accent: #121212;
+	--text-on-accent-inverted: #ffffff;
+	--text-error: #ff5555;
+	--text-success: #5ee08a;
+	--text-warning: #f2c94c;
+	--text-selection: rgba(94, 224, 138, 0.25);
+	--text-highlight-bg: rgba(242, 201, 76, 0.22);
+	--text-highlight-bg-active: rgba(242, 201, 76, 0.38);
+	--bold-color: #ffffff;
+	--italic-color: #c4c4c4;
+
+	/* Accent — hackctl default (green) */
+	--accent-h: 140;
+	--accent-s: 68%;
+	--accent-l: 62%;
+	--color-accent: #5ee08a;
+	--color-accent-1: #7be69f;
+	--color-accent-2: #5ee08a;
+	--interactive-accent: #5ee08a;
+	--interactive-accent-hover: #7be69f;
+	--interactive-accent-rgb: 94, 224, 138;
+	--text-accent: #5ee08a;
+	--text-accent-hover: #7be69f;
+	--link-color: #5ee08a;
+	--link-color-hover: #7be69f;
+	--link-external-color: #5ee08a;
+	--link-external-color-hover: #7be69f;
+	--link-unresolved-color: #808080;
+
+	/* Reference status palette */
+	--color-red: #ff5555;
+	--color-orange: #ff9640;
+	--color-yellow: #f2c94c;
+	--color-green: #5ee08a;
+	--color-cyan: #5b9dff;
+	--color-blue: #5b9dff;
+	--color-purple: #b48cff;
+	--color-pink: #ff7ac6;
+
+	/* Controls */
+	--interactive-normal: #151515;
+	--interactive-hover: #1b1b1b;
+	--interactive-success: #0f7a3a;
+	--slider-track-background: #313131;
+	--slider-filled-track-color: #5ee08a;
+
+	/* Sidebar / navigation */
+	--nav-item-color: #a0a0a0;
+	--nav-item-color-hover: #ededed;
+	--nav-item-color-active: #5ee08a;
+	--nav-item-color-selected: #5ee08a;
+	--nav-item-background-hover: #1b1b1b;
+	--nav-item-background-active: #1f3125;
+	--nav-item-background-selected: #1f3125;
+	--nav-heading-color: #808080;
+	--nav-heading-color-hover: #a0a0a0;
+	--nav-collapse-icon-color: #464646;
+	--nav-collapse-icon-color-collapsed: #464646;
+	--nav-tag-color: #808080;
+
+	/* Titlebar, tabs, ribbon, status bar */
+	--titlebar-background: #0d0d0d;
+	--titlebar-background-focused: #0d0d0d;
+	--titlebar-text-color: #808080;
+	--titlebar-text-color-focused: #ededed;
+	--tab-background-active: #151515;
+	--tab-text-color: #808080;
+	--tab-text-color-active: #ededed;
+	--tab-text-color-focused: #808080;
+	--tab-text-color-focused-active: #ededed;
+	--tab-text-color-focused-active-current: #ffffff;
+	--tab-outline-color: #313131;
+	--ribbon-background: #0d0d0d;
+	--ribbon-background-collapsed: #0a0a0a;
+	--status-bar-background: #0a0a0a;
+	--status-bar-border-color: #313131;
+	--status-bar-text-color: #808080;
+
+	/* Icons */
+	--icon-color: #808080;
+	--icon-color-hover: #ededed;
+	--icon-color-active: #ffffff;
+	--icon-color-focused: #ededed;
+
+	/* Scrollbars */
+	--scrollbar-bg: transparent;
+	--scrollbar-thumb-bg: #313131;
+	--scrollbar-active-thumb-bg: #464646;
+
+	/* Tags */
+	--tag-background: #1f3125;
+	--tag-background-hover: #1f3125;
+	--tag-color: #5ee08a;
+	--tag-color-hover: #7be69f;
+	--tag-border-color: transparent;
+	--tag-border-color-hover: transparent;
+
+	/* Code */
+	--code-background: #151515;
+	--code-normal: #ededed;
+	--code-comment: #808080;
+	--code-function: #5b9dff;
+	--code-important: #ff5555;
+	--code-keyword: #b48cff;
+	--code-operator: #a0a0a0;
+	--code-property: #ff9640;
+	--code-punctuation: #808080;
+	--code-string: #5ee08a;
+	--code-tag: #ff7ac6;
+	--code-value: #f2c94c;
+
+	/* Blockquotes, rules, tables */
+	--blockquote-border-color: #5ee08a;
+	--blockquote-color: #a0a0a0;
+	--blockquote-background-color: #151515;
+	--hr-color: #313131;
+	--table-border-color: #313131;
+	--table-header-background: #151515;
+	--table-header-background-hover: #1b1b1b;
+	--table-row-background-hover: #1b1b1b;
+	--table-row-alt-background: #151515;
+	--table-selection: rgba(94, 224, 138, 0.2);
+	--table-selection-border-color: #5ee08a;
+
+	/* Checkboxes */
+	--checkbox-color: #5ee08a;
+	--checkbox-color-hover: #7be69f;
+	--checkbox-border-color: #464646;
+	--checkbox-border-color-hover: #a0a0a0;
+	--checkbox-marker-color: #121212;
+
+	/* Embeds & editor guides */
+	--embed-background: #151515;
+	--indentation-guide-color: #313131;
+	--indentation-guide-color-active: #464646;
+
+	/* Properties */
+	--metadata-background: #151515;
+	--metadata-border-color: #313131;
+	--metadata-divider-color: #313131;
+	--metadata-label-text-color: #a0a0a0;
+	--metadata-label-text-color-hover: #ededed;
+	--metadata-input-text-color: #ededed;
+	--metadata-input-background: #151515;
+	--metadata-input-background-hover: #1b1b1b;
+	--metadata-input-background-active: #1b1b1b;
+
+	/* Search */
+	--search-result-background: rgba(94, 224, 138, 0.12);
+
+	/* Graph */
+	--graph-background: #121212;
+	--graph-line: #313131;
+	--graph-node: #a0a0a0;
+	--graph-node-unresolved: #808080;
+	--graph-node-focused: #5ee08a;
+	--graph-node-tag: #5b9dff;
+	--graph-node-attachment: #f2c94c;
+	--graph-text: #a0a0a0;
+
+	/* Canvas */
+	--canvas-background: #121212;
+	--canvas-dot-pattern: #313131;
+
+	/* Callout accent colors (RGB triples) */
+	--callout-default: 91, 157, 255;
+	--callout-info: 91, 157, 255;
+	--callout-tip: 94, 224, 138;
+	--callout-success: 94, 224, 138;
+	--callout-question: 242, 201, 76;
+	--callout-warning: 242, 201, 76;
+	--callout-fail: 255, 85, 85;
+	--callout-error: 255, 85, 85;
+	--callout-bug: 255, 85, 85;
+	--callout-example: 180, 140, 255;
+	--callout-quote: 128, 128, 128;
+	--callout-important: 255, 150, 64;
+}

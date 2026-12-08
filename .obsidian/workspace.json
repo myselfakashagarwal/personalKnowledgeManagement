@@ -1,0 +1,153 @@
+{
+  "main": {
+    "id": "ea7395dc247e9b17",
+    "type": "split",
+    "children": [
+      {
+        "id": "49282c7971f9fc07",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "663334dfc2c29029",
+            "type": "leaf",
+            "pinned": true,
+            "state": {
+              "type": "graph",
+              "state": {},
+              "pinned": true,
+              "icon": "lucide-git-fork",
+              "title": "Graph view"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "vertical"
+  },
+  "left": {
+    "id": "ff037222c03539ec",
+    "type": "split",
+    "children": [
+      {
+        "id": "bb5d8588a8226b81",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "94c8d64e93e1a6bb",
+            "type": "leaf",
+            "state": {
+              "type": "file-explorer",
+              "state": {
+                "sortOrder": "alphabetical",
+                "autoReveal": false,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-folder-closed",
+              "title": "Files"
+            }
+          },
+          {
+            "id": "e701206c33198e02",
+            "type": "leaf",
+            "state": {
+              "type": "search",
+              "state": {
+                "query": "",
+                "matchingCase": false,
+                "explainSearch": false,
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical"
+              },
+              "icon": "lucide-search",
+              "title": "Search"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "horizontal",
+    "width": 242.14453125
+  },
+  "right": {
+    "id": "e6a4515a82b8f270",
+    "type": "split",
+    "children": [
+      {
+        "id": "2e77db352e150c0e",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "8d6218deb6f8ae5f",
+            "type": "leaf",
+            "state": {
+              "type": "zed-agent-view",
+              "state": {},
+              "icon": "bot",
+              "title": "Zed Agent"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "horizontal",
+    "width": 512.0612182617188
+  },
+  "left-ribbon": {
+    "hiddenItems": {
+      "zed-agent:Open Zed Agent": false,
+      "graph:Open graph view": false
+    }
+  },
+  "active": "94c8d64e93e1a6bb",
+  "lastOpenFiles": [
+    "Prometheus/PrometheusVisualisations.md",
+    "Prometheus/PrometheusStoring.md",
+    "Prometheus/PrometheusQuerying.md",
+    "Prometheus/PrometheusMetricsGeneration.md",
+    "Prometheus/PrometheusAlerting.md",
+    "Prometheus/Prometheus.md",
+    "Kubernetes/Kubernetes.md",
+    "Kubernetes/Kubectl.md",
+    "Kubernetes/KubernetesObject/KubernetesService.md",
+    "Kubernetes/KubernetesObject/KubernetesPod.md",
+    "Kubernetes/KubernetesObject/KubernetesDeployment.md",
+    "Jenkins/JenkinsController.md",
+    "Jenkins/JenkinsAgent.md",
+    "Jenkins/Jenkins.md",
+    "Jenkins/JenkinsJobs.md",
+    "Jenkins/JenkinsPlugins.md",
+    "todo.md",
+    "index.md",
+    "chats",
+    "Docker/DockerImage.md",
+    "Linux/LinuxFile.md",
+    "Linux/Linux.md",
+    "Git/Git.md",
+    "zed-agent-smoke-test.md",
+    "DesignPatternsAndPrinciples/BehaviouralDesignPatterns.md",
+    "DesignPatternsAndPrinciples/CreationalDesignPatterns.md",
+    "Docker/DockerStorage.md",
+    "Computing/CloudComputing/Models",
+    "Computing/BigData/Models",
+    "Computing/CloudComputing",
+    "Computing/BigData",
+    "Computing",
+    "Prometheus",
+    "Kubernetes/KubernetesObject",
+    "Jenkins",
+    "Computing/Systems",
+    "quartz_test/quartz/static/og-image.png",
+    "quartz_test/quartz/static/icon.png",
+    "quartz_test/docs/images/social-image-preview-light.png",
+    "quartz_test/docs/images/social-image-preview-dark.png",
+    "quartz_test/docs/images/quartz-layout-tablet.png",
+    "quartz_test/docs/images/quartz-layout-mobile.png",
+    "quartz_test/docs/images/quartz-layout-desktop.png",
+    "quartz_test/docs/images/quartz transform pipeline.png",
+    "quartz_test/docs/images/github-quick-setup.png",
+    "quartz_test/docs/images/github-init-repo-options.png",
+    "quartz_test/docs/Canvas.canvas"
+  ]
+}

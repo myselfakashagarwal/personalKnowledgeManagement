@@ -1,0 +1,68 @@
+{
+  "cascadeColors": false,
+  "colorBackground": false,
+  "palette": [
+    {
+      "id": "8x9MZ3bxY99NMW7j4MYiZ",
+      "name": "red",
+      "value": "#e16666"
+    },
+    {
+      "id": "Em_IrkIWV3_Pf6ufJ7U8j",
+      "name": "yellow",
+      "value": "#ffea00"
+    },
+    {
+      "id": "I-uhty8X0fYCfKb49Rnwm",
+      "name": "white",
+      "value": "#ffffff"
+    },
+    {
+      "id": "3DyNVNAY-Pkwex4XWIMh4",
+      "name": "green",
+      "value": "#74dd5f"
+    }
+  ],
+  "fileColors": [
+    {
+      "path": "Linux",
+      "color": "3DyNVNAY-Pkwex4XWIMh4"
+    },
+    {
+      "path": "Git",
+      "color": "3DyNVNAY-Pkwex4XWIMh4"
+    },
+    {
+      "path": "DesignPatternsAndPrinciples",
+      "color": "3DyNVNAY-Pkwex4XWIMh4"
+    },
+    {
+      "path": "DatabaseManagementSystem",
+      "color": "3DyNVNAY-Pkwex4XWIMh4"
+    },
+    {
+      "path": "BashScripting",
+      "color": "3DyNVNAY-Pkwex4XWIMh4"
+    },
+    {
+      "path": "Kubernetes",
+      "color": "8x9MZ3bxY99NMW7j4MYiZ"
+    },
+    {
+      "path": "Docker",
+      "color": "3DyNVNAY-Pkwex4XWIMh4"
+    },
+    {
+      "path": "Maven",
+      "color": "3DyNVNAY-Pkwex4XWIMh4"
+    },
+    {
+      "path": "Prometheus",
+      "color": "8x9MZ3bxY99NMW7j4MYiZ"
+    },
+    {
+      "path": "Jenkins",
+      "color": "Em_IrkIWV3_Pf6ufJ7U8j"
+    }
+  ]
+}

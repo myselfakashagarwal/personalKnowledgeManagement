@@ -1,0 +1,12 @@
+{
+  "enabledCssSnippets": [
+    "headers",
+    "paragraph",
+    "markdownScroll",
+    "vercel-carbon"
+  ],
+  "showRibbon": true,
+  "accentColor": "",
+  "cssTheme": "",
+  "interfaceFontFamily": "Helvetica Neue,Helvetica"
+}

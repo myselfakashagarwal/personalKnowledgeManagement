@@ -1,0 +1,61 @@
+<<<<<<< Updated upstream
+/* Wide code and tables scroll horizontally in both Reading view and Editing view.
+   Scrollbars are hidden; pan with a trackpad or Shift+wheel. */
+
+/* Reading view scroll containers */
+.markdown-preview-section pre,
+.markdown-preview-section .table-wrapper {
+    overflow-x: scroll;
+    scrollbar-width: none;
+}
+
+/* Editing view (Live Preview) scroll containers */
+.markdown-source-view.mod-cm6 .HyperMD-codeblock,
+.markdown-source-view.mod-cm6 .cm-table-widget {
+    overflow-x: scroll;
+    scrollbar-width: none;
+}
+
+/* Inline code and table cells stay on one line. */
+.markdown-preview-section :not(pre) > code,
+.markdown-preview-section table,
+.markdown-source-view.mod-cm6 .cm-inline-code {
+    white-space: nowrap;
+}
+
+/* IMPORTANT: code blocks must preserve their line breaks.
+   `white-space: nowrap` collapses newlines, which squashes an entire
+   fenced code block onto a single line in Reading view. `pre` keeps
+   every source line intact while still preventing soft-wrap. */
+.markdown-preview-section pre,
+.markdown-preview-section pre code,
+.markdown-source-view.mod-cm6 .HyperMD-codeblock {
+    white-space: pre;
+}
+
+/* Hide scrollbars (Chromium) */
+.markdown-preview-section pre::-webkit-scrollbar,
+.markdown-preview-section .table-wrapper::-webkit-scrollbar,
+.markdown-source-view.mod-cm6 .HyperMD-codeblock::-webkit-scrollbar,
+.markdown-source-view.mod-cm6 .cm-table-widget::-webkit-scrollbar {
+    display: none;
+=======
+.markdown-preview-section * {
+    white-space: nowrap;
+    overflow-x: scroll;
+    scrollbar-width: none;
+    -webkit-scrollbar: none;
+}
+.HyperMD-codeblock {
+    white-space: nowrap;
+    overflow-x: scroll;
+    scrollbar-width: none;
+    -webkit-scrollbar: none;
+}
+.markdown-preview-view code {
+    white-space: nowrap;
+    overflow-x: scroll;
+    scrollbar-width: none;
+    -webkit-scrollbar: none;
+>>>>>>> Stashed changes
+}

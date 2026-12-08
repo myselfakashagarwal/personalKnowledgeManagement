@@ -1,0 +1,32 @@
+.cm-header-1,
+.markdown-preview-view h1 {
+    color: #239ba7;
+}
+
+.cm-header-2,
+.markdown-preview-view h2 {
+    color: #8abb6c;
+}
+
+.cm-header-3,
+.markdown-preview-view h3 {
+    color: #e3de61;
+}
+
+.cm-header-4,
+.markdown-preview-view h4 {
+    color: #f3a26d;
+}
+
+.cm-header-5,
+.markdown-preview-view h5 {
+    color: #ff9898;
+<<<<<<< Updated upstream
+}
+
+.markdown-source-view.mod-cm6 .HyperMD-header-5,
+.markdown-preview-view h5 {
+=======
+>>>>>>> Stashed changes
+    font-family: monospace;
+}
